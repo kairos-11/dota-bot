@@ -1,0 +1,3 @@
+isort .
+poetry run black .
+poetry run ruff --config pyproject.toml check . --fix --ignore E501

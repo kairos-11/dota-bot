@@ -1,0 +1,3 @@
+./shell
+./check_linter
+poetry run python main.py

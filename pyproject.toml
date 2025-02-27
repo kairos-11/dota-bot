@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "mephi-doto-ai"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+aiogram = "^3.17.0"
+beautifulsoup4 = "^4.13.3"
+loguru = "^0.7.3"
+
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.9.6"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+
+# Line maximum length
+line-length = 88
+
+# Error categories
+lint.select = ["E", "F", "W"]
+
+# Ignored errors
+# Use # noqa: <ERROR_CODE> to exlude certain lines
+# super_long_line # noqa E501
+lint.ignore = []
+
+# Ignored dirs
+exclude = ["pyproject.toml", ".git", "__pycache__", "venv", ".venv", "logs", "data"]
