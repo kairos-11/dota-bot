@@ -10,14 +10,14 @@ class Hero:
 class Match:
     def __init__(
         self,
-        id: int = None,
-        mode=None,
-        result=None,
-        radiant_kills=None,
-        dire_kills=None,
-        duration=None,
-        radiant_heroes=None,
-        dire_heroes=None,
+        id: int,
+        mode,
+        result,
+        radiant_kills,
+        dire_kills,
+        duration,
+        radiant_heroes,
+        dire_heroes,
     ):
         self.id = id
         self.mode = mode
@@ -29,7 +29,7 @@ class Match:
         self.dire_heroes = dire_heroes
 
     def __str__(self):
-        match_str = f"\nMatch ID: {self.id}\nMode: {self.mode}\nResult: {self.result}\nScore - Radiant: {self.radiant_kills} | Dire: {self.dire_kills}\nDuration: {self.duration}\n"
+        match_str = f"Match ID: {self.id}\nMode: {self.mode}\nResult: {self.result}\nScore - Radiant: {self.radiant_kills} | Dire: {self.dire_kills}\nDuration: {self.duration}\n"
         radiant_heroes_str = "\n".join(f"- {hero.name}" for hero in self.radiant_heroes)
         dire_heroes_str = "\n".join(f"- {hero.name}" for hero in self.dire_heroes)
         match_str += (

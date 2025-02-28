@@ -15,8 +15,12 @@ class Database:
             "radiant_kills": match.radiant_kills,
             "dire_kills": match.dire_kills,
             "duration": match.duration,
-            "radiant_heroes": ", ".join(match.radiant_heroes),  # heroes = ["n1", "n2"]
-            "dire_heroes": ", ".join(match.dire_heroes),  # heroes = ["n1", "n2"]
+            "radiant_heroes": ", ".join(
+                hero.name for hero in match.radiant_heroes
+            ),  # heroes = ["n1", "n2"]
+            "dire_heroes": ", ".join(
+                hero.name for hero in match.dire_heroes
+            ),  # heroes = ["n1", "n2"]
         }
 
         fieldnames = [
