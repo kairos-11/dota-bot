@@ -8,22 +8,13 @@ from models.base import Match
 
 
 class Parser:
-    # _instance = None
-
-    # def __new__(cls, *args, **kwargs):
-    #    if not cls._instance:
-    #        cls._instance = super().__new__(cls)
-
     def __init__(self, config, logger, database):
         self.config = config
         self.logger = logger
         self.database = database
 
     def parse_dotabuff(self, match_id_from, match_id_to):
-        dotabuff_url = "http://www.dotabuff.com/matches/"  # +match_id
-        # headers = {
-        #     "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-        # }
+        dotabuff_url = "http://www.dotabuff.com/matches/"
         ua = UserAgent()
         headers = {"User-Agent": ua.random}
         for i in range(match_id_from, match_id_to):

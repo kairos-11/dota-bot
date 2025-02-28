@@ -12,7 +12,6 @@ def main():
     prs = Parser(cfg, lgr, db)
     cli = CLI(cfg, lgr, db, prs)
     cli.run()
-    # prs.parse_dotabuff(8179637447, 8179637500)
 
 
 if __name__ == "__main__":
