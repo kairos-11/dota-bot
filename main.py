@@ -13,6 +13,7 @@ def main():
     cli = CLI(cfg, lgr, db, prs)
     cli.run()
     # prs.parse_dotabuff(8179637447, 8179637500)
+    # db.transform_csv()
 
 
 if __name__ == "__main__":
