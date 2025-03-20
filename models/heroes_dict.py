@@ -124,6 +124,5 @@ heroes = {
     "winter-wyvern": 123,
     "witch-doctor": 124,
     "wraith-king": 125,
-    "zeus": 126
+    "zeus": 126,
 }
-
