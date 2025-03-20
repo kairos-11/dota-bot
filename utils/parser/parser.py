@@ -27,19 +27,26 @@ class Parser:
         ua = UserAgent()
         headers = {"User-Agent": ua.random}
         i = match_id_from
+        retry_delay = self.config.parser_sleep_after_429
+        max_delay = 120
         while i < match_id_to:
+            attempt = 0
             while True:
-                time.sleep(self.config.parser_sleep_after_429)
+                time.sleep(retry_delay)
                 url = dotabuff_url + str(i)
                 req = requests.get(url, headers=headers)
 
                 if req.status_code == 404:
-                    continue
+                    break
                 if req.status_code != 200:
-
                     self.logger.error(
                         f"Could not get result for match_id={i} with status={req.status_code}"
                     )
+                    attempt += 1
+                    retry_delay = min(
+                        self.config.parser_sleep_after_429 * (1.5**attempt), max_delay
+                    )
+                    print(retry_delay)
                     continue
 
                 soup = BeautifulSoup(req.text, "html.parser")
@@ -78,5 +85,7 @@ class Parser:
                 )
                 self.logger.success(f"Match {i} was parsed")
                 self.database.save_match(match)
+
+                retry_delay = self.config.parser_sleep_after_429
                 break
             i += 1

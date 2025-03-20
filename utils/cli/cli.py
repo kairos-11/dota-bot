@@ -51,7 +51,6 @@ class CLI:
         )
         return match
 
-
     def help(self):
         print("Меню:")
         print("1. Добавить матч")
