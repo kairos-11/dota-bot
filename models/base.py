@@ -20,22 +20,50 @@ class Match:
         dire_heroes,
     ):
         self.id = id
-        self.mode = mode
-        self.result = result
-        self.radiant_kills = radiant_kills
-        self.dire_kills = dire_kills
-        self.duration = duration
-        self.radiant_heroes = radiant_heroes
-        self.dire_heroes = dire_heroes
+        self._mode = mode
+        self._result = result
+        self._radiant_kills = radiant_kills
+        self._dire_kills = dire_kills
+        self._duration = duration
+        self._radiant_heroes = radiant_heroes
+        self._dire_heroes = dire_heroes
 
     def __str__(self):
         match_str = f"Match ID: {self.id}\nMode: {self.mode}\nResult: {self.result}\nScore - Radiant: {self.radiant_kills} | Dire: {self.dire_kills}\nDuration: {self.duration}\n"
-        radiant_heroes_str = "\n".join(f"- {hero.name}" for hero in self.radiant_heroes)
-        dire_heroes_str = "\n".join(f"- {hero.name}" for hero in self.dire_heroes)
+        radiant_heroes_str = "\n".join(f"- {hero}" for hero in self.radiant_heroes)
+        dire_heroes_str = "\n".join(f"- {hero}" for hero in self.dire_heroes)
         match_str += (
             f"Radiant Heroes:\n{radiant_heroes_str}\nDire Heroes:\n{dire_heroes_str}"
         )
         return match_str
+
+    @property
+    def mode(self) -> str:
+        return self._mode
+
+    @property
+    def result(self) -> str:
+        return self._result
+
+    @property
+    def radiant_kills(self) -> int:
+        return self._radiant_kills
+
+    @property
+    def dire_kills(self) -> int:
+        return self._dire_kills
+
+    @property
+    def duration(self) -> int:
+        return self._duration
+
+    @property
+    def radiant_heroes(self) -> list:
+        return self._radiant_heroes
+
+    @property
+    def dire_heroes(self) -> list:
+        return self._dire_heroes
 
 
 class History:
