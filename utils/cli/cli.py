@@ -1,4 +1,8 @@
+from config import Config
 from models.base import Hero, History, Match
+from utils.database.database import Database
+from utils.logger.logger import Logger
+from utils.parser.parser import Parser
 
 
 class CLI:
@@ -54,10 +58,15 @@ class CLI:
         print("4. Просмотреть матчи")
         print("5. Просмотреть меню")
         print("6. Сохранить введённые данные")
-        print("7. Выход")
+        print("7. Сформировать processed.csv")
+        print("8. Запустить парсер матчей")
+        print("9. Выход")
 
     def run(self):
         self.help()
+        cfg = Config()
+        lgr = Logger(cfg)
+        db = Database(cfg, lgr)
         while True:
             choice = input("Выберите действие: ")
             match choice:
@@ -91,6 +100,12 @@ class CLI:
                         self.db.save_match(match)
                     print("Сохранение окончено")
                 case "7":
+                    db.transform_csv()
+                    print(f"Файл {cfg.data_processed_dir + 'processed.csv'} обновлен")
+                case "8":
+                    prs = Parser(cfg, lgr, db)
+                    prs.parse_dotabuff(8179637447, 8179637500)
+                case "9":
                     print("Выход из программы.")
                     break
                 case _:
