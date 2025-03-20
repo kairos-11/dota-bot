@@ -83,8 +83,10 @@ class CLI:
                 case "4":
                     matches = self.history.get_all()
                     for match in matches:
-                        if isinstance(match, AbilityDraftMatch) print(f"AbilityDraft Match:\n{match}")
-                        else print(match)
+                        if isinstance(match, AbilityDraftMatch):
+                            print(f"AbilityDraft Match:\n{match}")
+                        else:
+                            print(match)
                 case "5":
                     self.help()
                 case "6":

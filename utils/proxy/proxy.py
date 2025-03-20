@@ -1,14 +1,16 @@
 import requests
 
+
 class ProxyTooManyRequestsError(Exception):
     pass
+
 
 class Proxy:
     def __init__(self, config, logger):
         self.__config = config
         self.__logger = logger
 
-    def check_proxy(proxy):
+    def check_proxy(self, proxy):
         try:
             response = requests.get(
                 "https://httpbin.org/ip",
@@ -26,7 +28,7 @@ class Proxy:
             return False
         return False
 
-    def get_with_proxy(url, proxy):
+    def get_with_proxy(self, url, proxy):
         response = requests.get(
             url,
             proxies={
