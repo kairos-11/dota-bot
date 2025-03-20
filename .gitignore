@@ -178,3 +178,6 @@ logs/*
 
 # Data stuff:
 data/*
+
+# Pycharm
+.idea/

@@ -1,5 +1,7 @@
 import csv
 
+from models.heroes_dict import heroes
+
 
 class Database:
     def __init__(self, config, logger):
@@ -48,3 +50,46 @@ class Database:
                 writer.writeheader()
             writer.writerow(match_data)
         self.logger.success(f"Match {match.id} was saved")
+
+    def transform_csv(self):
+        processed_filename = self.config.data_processed_dir + "processed.csv"
+        raw_filename = self.config.data_raw_dir + "raw.csv"
+
+        try:
+            with open(raw_filename, mode="r", newline="", encoding="utf-8") as infile:
+                reader = csv.DictReader(infile)
+                rows = list(reader)
+
+            filtered_rows = []
+            for row in rows:
+                if row["mode"].strip().lower() != "all pick":
+                    continue
+
+                radiant_heroes = row["radiant_heroes"].split(", ")
+                dire_heroes = row["dire_heroes"].split(", ")
+                row["result"] = (
+                    1 if row["result"].strip().lower() == "radiant victory" else 0
+                )
+                row["radiant_heroes"] = ", ".join(
+                    str(heroes[hero]) for hero in radiant_heroes if hero in heroes
+                )
+                row.pop("mode")
+                row["dire_heroes"] = ", ".join(
+                    str(heroes[hero]) for hero in dire_heroes if hero in heroes
+                )
+
+                filtered_rows.append(row)
+
+            with open(
+                processed_filename, mode="w", newline="", encoding="utf-8"
+            ) as outfile:
+                fieldnames = rows[0].keys()
+                writer = csv.DictWriter(outfile, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(filtered_rows)
+
+        except FileNotFoundError:
+            self.logger.error(f"File {raw_filename} not found")
+        except KeyError as e:
+            self.logger.error(f"Hero {e} not found in the heroes dict")
+            pass
