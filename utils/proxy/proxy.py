@@ -1,9 +1,12 @@
-# The code below checks which proxies are working
 import requests
 
+class ProxyTooManyRequestsError(Exception):
+    pass
 
-def main():
-    proxies = [...]
+class Proxy:
+    def __init__(self, config, logger):
+        self.__config = config
+        self.__logger = logger
 
     def check_proxy(proxy):
         try:
@@ -16,21 +19,22 @@ def main():
                 timeout=5,
             )
             if response.status_code == 200:
-                print(f"Proxy {proxy} is working")  # SHOULD BE LOGGED WITH LOGGER
+                self.__logger.success(f"Proxy {proxy} is working")
                 return True
         except Exception:
-            print(f"Proxy {proxy} is not working")  # SHOULD BE LOGGED WITH LOGGER
+            self.__logger.info(f"Proxy {proxy} is not working")
             return False
         return False
 
-    # Фильтруем рабочие прокси
-    working_proxies = [proxy for proxy in proxies if check_proxy(proxy)]
-    print(
-        len(working_proxies),
-        len(proxies),
-        working_proxies,
-    )
-
-
-if __name__ == "__main__":
-    main()
+    def get_with_proxy(url, proxy):
+        response = requests.get(
+            url,
+            proxies={
+                "http": proxy,
+                "https": proxy,
+            },
+            timeout=5,
+        )
+        if response.status_code == 429:
+            raise ProxyTooManyRequestsError("Request returns with 429 error")
+        return response
