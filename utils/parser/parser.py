@@ -4,7 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 from fake_useragent import UserAgent
 
-from models.base import Match
+from models.base import Hero, Match
 
 
 class Parser:
@@ -58,9 +58,9 @@ class Parser:
                 hero_link = pick.find("a")["href"]
                 hero_name = hero_link.split("/")[-1]
                 if j < 5:
-                    radiant_heroes.append(hero_name)
+                    radiant_heroes.append(Hero(0, hero_name))
                 elif j < 10:
-                    dire_heroes.append(hero_name)
+                    dire_heroes.append(Hero(0, hero_name))
             match = Match(
                 i,
                 game_mode,
