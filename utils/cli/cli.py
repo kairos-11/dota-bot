@@ -1,9 +1,9 @@
-from models.base import Hero, History, Match
+from config import Config
 from models.ability_draft import AbilityDraftMatch
+from models.base import Hero, History, Match
 from utils.database.database import Database
 from utils.logger.logger import Logger
 from utils.parser.parser import Parser
-from config import Config
 
 
 class CLI:
@@ -92,7 +92,11 @@ class CLI:
                 case "4":
                     matches = self.history.get_all()
                     for match in matches:
-                        print(match)
+                        if isinstance(match, AbilityDraftMatch):
+                            print(f"AbilityDraft Match:\n{match}")
+                        else:
+                            print(match)
+
                 case "5":
                     self.help()
                 case "6":

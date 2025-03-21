@@ -46,7 +46,6 @@ class Parser:
                     retry_delay = min(
                         self.config.parser_sleep_after_429 * (1.5**attempt), max_delay
                     )
-                    print(retry_delay)
                     continue
 
                 soup = BeautifulSoup(req.text, "html.parser")
