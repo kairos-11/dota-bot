@@ -2,14 +2,15 @@ import asyncio
 
 from bot.bot import TelegramBot
 from config import Config
+from utils.database.database import Database
 from utils.logger.logger import Logger
 
 
 async def main():
     cfg = Config()
     lgr = Logger(cfg)
-    bot = TelegramBot(cfg, lgr)
-    # db = Database(cfg, lgr)
+    db = Database(cfg, lgr)
+    bot = TelegramBot(cfg, lgr, db)
     # prs = Parser(cfg, lgr, db)
     # cli = CLI(cfg, lgr, db, prs)
     # cli.run()

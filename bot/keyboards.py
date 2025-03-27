@@ -4,7 +4,6 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 HEROES_PER_PAGE = 10
 
-
 def heroes_keyboard(heroes, page=0):
     heroes_list = list(heroes.items())
     total_pages = ceil(len(heroes_list) / HEROES_PER_PAGE)

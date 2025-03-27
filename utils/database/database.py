@@ -93,3 +93,19 @@ class Database:
         except KeyError as e:
             self.logger.error(f"Hero {e} not found in the heroes dict")
             pass
+
+    def find_match_by_id(self, match_id):
+        raw_filename = self.config.data_raw_dir + "raw.csv"
+
+        try:
+            with open(raw_filename, mode="r", newline="", encoding="utf-8") as infile:
+                reader = csv.DictReader(infile)
+                for row in reader:
+                    if int(row["id"]) == match_id:
+                        return row
+            self.logger.warning(f"Match with ID {match_id} not found")
+        except FileNotFoundError:
+            self.logger.error(f"File {raw_filename} not found")
+        except Exception as e:
+            self.logger.error(f"Error while finding match: {e}")
+        return None

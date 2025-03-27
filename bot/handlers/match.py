@@ -58,6 +58,5 @@ async def pick_hero(callback: CallbackQuery):
 
 @router.callback_query(lambda c: c.data.startswith("page_"))
 async def change_page(callback: CallbackQuery):
-    """Листаем страницы героев"""
     page = int(callback.data.split("_")[-1])
     await callback.message.edit_reply_markup(reply_markup=heroes_keyboard(heroes, page))
