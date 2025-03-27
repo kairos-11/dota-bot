@@ -1,3 +1,6 @@
+from utils.logger.logger import Logger
+
+
 class Hero:
     def __init__(self, id, name):
         self.id = id
@@ -7,7 +10,47 @@ class Hero:
         return self.name
 
 
-class Match:
+class History(type):
+    _matches = []
+
+    def __call__(cls, *args, **kwargs):
+        instance = super().__call__(*args, **kwargs)
+        cls._add(instance)
+        return instance
+
+    @classmethod
+    def _add(cls, match):
+        cls._matches.append(match)
+
+    @classmethod
+    def update(cls, match_id, new_match):
+        for index, match in enumerate(cls._matches):
+            if getattr(match, "id", None) == match_id:
+                new_match.id = match_id
+                cls._matches[index] = new_match
+                return True
+        return False
+
+    @classmethod
+    def delete(cls, match_id):
+        for index, match in enumerate(cls._matches):
+            if getattr(match, "id", None) == match_id:
+                cls._matches.pop(index)
+                return True
+        return False
+
+    @classmethod
+    def get_all(cls):
+        return cls._matches.copy()
+
+    @classmethod
+    def clear(cls):
+        cls._matches.clear()
+
+
+class Match(Logger, metaclass=History):
+    __slots__ = ['id', '_mode', '_result', '_radiant_kills', '_dire_kills', '_duration', '_radiant_heroes', '_dire_heroes']
+    
     def __init__(
         self,
         id: int,
@@ -27,6 +70,7 @@ class Match:
         self._duration = duration
         self._radiant_heroes = radiant_heroes
         self._dire_heroes = dire_heroes
+        self.debug("Match with id={id} was created")
 
     def __str__(self):
         match_str = f"Match ID: {self.id}\nMode: {self.mode}\nResult: {self.result}\nScore - Radiant: {self.radiant_kills} | Dire: {self.dire_kills}\nDuration: {self.duration}\n"
@@ -64,32 +108,6 @@ class Match:
     @property
     def dire_heroes(self) -> list:
         return self._dire_heroes
-
-
-class History:
-    def __init__(self):
-        self.matches = []
-
-    def add(self, match):
-        self.matches.append(match)
-
-    def update(self, match_id, new_match):
-        for index, match in enumerate(self.matches):
-            if match.id == match_id:
-                new_match.id = match_id
-                self.matches[index] = new_match
-                return True
-        return False
-
-    def delete(self, match_id):
-        for index, match in enumerate(self.matches):
-            if match.id == match_id:
-                self.matches.pop(index)
-                return True
-        return False
-
-    def get_all(self):
-        return self.matches
 
 
 def test_match():
