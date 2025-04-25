@@ -1,6 +1,3 @@
-from utils.logger.logger import Logger
-
-
 class Hero:
     def __init__(self, id, name):
         self.id = id
@@ -47,10 +44,54 @@ class History(type):
     def clear(cls):
         cls._matches.clear()
 
+    @staticmethod
+    def create_match(
+        id,
+        mode,
+        result,
+        radiant_kills,
+        dire_kills,
+        duration,
+        radiant_heroes,
+        dire_heroes,
+    ):
+        from models.ability_draft import AbilityDraftMatch
 
-class Match(Logger, metaclass=History):
-    __slots__ = ['id', '_mode', '_result', '_radiant_kills', '_dire_kills', '_duration', '_radiant_heroes', '_dire_heroes']
-    
+        if mode == "Ability Draft":
+            return AbilityDraftMatch(
+                id,
+                result,
+                radiant_kills,
+                dire_kills,
+                duration,
+                radiant_heroes,
+                dire_heroes,
+            )
+        else:
+            return Match(
+                id,
+                mode,
+                result,
+                radiant_kills,
+                dire_kills,
+                duration,
+                radiant_heroes,
+                dire_heroes,
+            )
+
+
+class Match(metaclass=History):
+    __slots__ = [
+        "id",
+        "_mode",
+        "_result",
+        "_radiant_kills",
+        "_dire_kills",
+        "_duration",
+        "_radiant_heroes",
+        "_dire_heroes",
+    ]
+
     def __init__(
         self,
         id: int,
@@ -70,7 +111,6 @@ class Match(Logger, metaclass=History):
         self._duration = duration
         self._radiant_heroes = radiant_heroes
         self._dire_heroes = dire_heroes
-        self.debug("Match with id={id} was created")
 
     def __str__(self):
         match_str = f"Match ID: {self.id}\nMode: {self.mode}\nResult: {self.result}\nScore - Radiant: {self.radiant_kills} | Dire: {self.dire_kills}\nDuration: {self.duration}\n"

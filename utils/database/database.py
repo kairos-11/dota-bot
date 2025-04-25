@@ -4,6 +4,13 @@ from models.heroes_dict import heroes
 
 
 class Database:
+    _instance = None
+
+    def __new__(cls, *args, **kwargs):
+        if not cls._instance:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
     def __init__(self, config, logger):
         self.config = config
         self.logger = logger
@@ -17,12 +24,8 @@ class Database:
             "radiant_kills": match.radiant_kills,
             "dire_kills": match.dire_kills,
             "duration": match.duration,
-            "radiant_heroes": ", ".join(
-                hero.name for hero in match.radiant_heroes
-            ),  # heroes = ["n1", "n2"]
-            "dire_heroes": ", ".join(
-                hero.name for hero in match.dire_heroes
-            ),  # heroes = ["n1", "n2"]
+            "radiant_heroes": ", ".join(hero.name for hero in match.radiant_heroes),
+            "dire_heroes": ", ".join(hero.name for hero in match.dire_heroes),
         }
 
         fieldnames = [

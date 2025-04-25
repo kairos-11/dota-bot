@@ -4,6 +4,13 @@ from loguru import logger
 
 
 class Logger:
+    _instance = None
+
+    def __new__(cls, *args, **kwargs):
+        if not cls._instance:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
     def __init__(self, config):
         self.dir = config.log_dir
         self.level = config.log_level
@@ -36,3 +43,11 @@ class Logger:
 
     def critical(self, msg):
         logger.critical(msg)
+
+
+def log(func):
+    def wrapper(*args, **kwargs):
+        print("Logged func:", func.__name__)
+        return func(*args, **kwargs)
+
+    return wrapper
